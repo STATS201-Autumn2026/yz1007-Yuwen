@@ -148,7 +148,7 @@ These counts describe the output of the recorded searches. They do not establish
 
 ## Proposed Repository Structure
 
-The following structure is a plan; it does not indicate that these files already exist.
+The following structure is a plan; it does not indicate that these files already exist (placeholder for now).
 
     .
     ├── README.md
