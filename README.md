@@ -49,6 +49,7 @@ Within the seven-week course timeline, the project aims to:
 The minimum deliverable is an evaluated information-extraction workflow, not a complete study of public opinion and judicial behavior.
 
 ## Research Design
+![Appendix A project method map](docs/Appendix_A_Method_Map.png)
 
 ### 1. Data feasibility
 
