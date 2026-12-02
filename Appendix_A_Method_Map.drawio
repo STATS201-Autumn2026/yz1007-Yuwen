@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Kimi" version="24.0.0" type="device">
+  <diagram name="Appendix A - Method Map" id="appendix-a-method-map">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Appendix A  |  Current project method map" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17232D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="950" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="CAIL2018-Small workbooks → a validated 900-row Hugging Face teaching release" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontColor=#5B6670;" vertex="1" parent="1">
+          <mxGeometry x="40" y="68" width="1000" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="box1" value="&lt;b&gt;&lt;font color=#0072B2&gt;1  SOURCE + TERMS&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;3 supplied Excel workbooks&lt;br&gt;204,231 source rows&lt;br&gt;Train / validation / test verified&lt;br&gt;against CAIL2018-Small documentation&lt;br&gt;Research / learning; citation required" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EAF3F8;strokeColor=#0072B2;strokeWidth=2;fontColor=#17232D;fontSize=14;align=left;verticalAlign=top;spacingLeft=16;spacingRight=12;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="135" width="330" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="box2" value="&lt;b&gt;&lt;font color=#0072B2&gt;2  NORMALIZE&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Rejoin 12 continuation cells&lt;br&gt;Charges and articles become lists&lt;br&gt;Yes / no labels become Booleans&lt;br&gt;Preserve source text and outcomes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EAF3F8;strokeColor=#0072B2;strokeWidth=2;fontColor=#17232D;fontSize=14;align=left;verticalAlign=top;spacingLeft=16;spacingRight=12;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="435" y="135" width="330" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="box3" value="&lt;b&gt;&lt;font color=#0072B2&gt;3  SCREEN CANDIDATES&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Remove 3,853 duplicate-fact rows&lt;br&gt;Exclude 420 identifier-pattern rows&lt;br&gt;Omit defendant-pseudonym column&lt;br&gt;Do not claim full anonymization" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EAF3F8;strokeColor=#0072B2;strokeWidth=2;fontColor=#17232D;fontSize=14;align=left;verticalAlign=top;spacingLeft=16;spacingRight=12;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="830" y="135" width="330" height="190" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="box4" value="&lt;b&gt;&lt;font color=#0072B2&gt;4  SAMPLE DETERMINISTICALLY&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Random sample without replacement&lt;br&gt;Seed 42&lt;br&gt;600 train + 150 validation + 150 test&lt;br&gt;Exclude previously selected facts" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EAF3F8;strokeColor=#0072B2;strokeWidth=2;fontColor=#17232D;fontSize=14;align=left;verticalAlign=top;spacingLeft=16;spacingRight=12;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="830" y="410" width="330" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="box5" value="&lt;b&gt;&lt;font color=#0072B2&gt;5  PACKAGE + DOCUMENT&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;3 root-level Parquet splits&lt;br&gt;8 documented variables&lt;br&gt;README card documents source and unit&lt;br&gt;Preparation, access, limits, and citation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EAF3F8;strokeColor=#0072B2;strokeWidth=2;fontColor=#17232D;fontSize=14;align=left;verticalAlign=top;spacingLeft=16;spacingRight=12;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="435" y="410" width="330" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="box6" value="&lt;b&gt;&lt;font color=#0072B2&gt;6  VALIDATE + SHARE&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;900 readable rows; unique IDs&lt;br&gt;Zero exact-fact overlap across splits&lt;br&gt;Release version 1.0.0&lt;br&gt;Private course access by default" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EAF3F8;strokeColor=#0072B2;strokeWidth=2;fontColor=#17232D;fontSize=14;align=left;verticalAlign=top;spacingLeft=16;spacingRight=12;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="410" width="330" height="190" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0072B2;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="box1" target="box2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0072B2;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="box2" target="box3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0072B2;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="box3" target="box4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0072B2;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="box4" target="box5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0072B2;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="box5" target="box6"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="takeaway" value="&lt;b&gt;&lt;font color=#0072B2&gt;TAKEAWAY&lt;/font&gt;&lt;/b&gt;  The completed contribution is a transparent, reproducible data-release pipeline—not a trained legal-prediction model." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=14;fontColor=#17232D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="635" width="1120" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="limit" value="&lt;b&gt;&lt;font color=#D55E00&gt;LIMIT&lt;/font&gt;&lt;/b&gt;  The 900-row sample supports teaching and pipeline tests only; sensitive text and source-specific sharing constraints remain." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=14;fontColor=#17232D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="675" width="1120" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sources" value="Sources: project preparation_report.json (release v1.0.0); CAIL2018 official documentation, https://github.com/thunlp/CAIL;&lt;br&gt;source terms, https://data.baai.ac.cn/datadetail/CAIL; Xiao et al. (2018), https://arxiv.org/abs/1807.02478" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#5B6670;" vertex="1" parent="1">
+          <mxGeometry x="40" y="725" width="1120" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
