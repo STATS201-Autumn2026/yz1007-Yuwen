@@ -30,7 +30,7 @@ The population is published Chinese criminal judgments with a fixed-term prison 
 
 **What is observed and what is proposed.** The CAIL2018-Small results below are observed, from commit `a1f662d`. The CAIL2018-Large results are pending. They come from running `notebooks/00_colab_run_all.ipynb` in Colab. The selectivity test itself, comparing wedges for state-linked and private defendants, is proposed and unrun, because CAIL2018 carries no firm identities.
 
-**Project paper.** [Full URL to the report or public manuscript and version.] **Project repository.** <https://github.com/YuwenDKU/ml-counterfactual-selective-enforcement>, commit `a1f662d`. [If the repository moves to the course organization, replace this with that URL and a release tag.]
+**Project paper.** [Full URL to the report or public manuscript and version.] **Project repository.** <https://github.com/YuwenDKU/yz1007-Yuwen>, commit `a1f662d`. [If the repository moves to the course organization, replace this with that URL and a release tag.]
 
 ## Data and paper
 
