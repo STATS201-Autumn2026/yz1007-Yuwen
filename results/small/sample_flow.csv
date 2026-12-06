@@ -1,0 +1,4 @@
+release,role,split,rows,within_split_duplicates,duplicates_of_earlier_splits,death_or_life,analysed
+small,train,exercise_contest_train,154592,3445,0,1627,149520
+small,valid,exercise_contest_valid,17131,43,463,148,16477
+small,test,exercise_contest_test,32508,365,905,265,30973
