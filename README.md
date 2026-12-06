@@ -16,9 +16,7 @@
 
 [![A0 poster. A text model of the case facts is a better sentencing benchmark than the charge-cell mean, but it hides a planted bias unless it is cross-fitted by locality.](poster.png)](poster.pdf)
 
-[Open the A0 poster PDF](poster.pdf) · **Editable team design** [paste the Canva or Figma design URL]. Notebook 04 generates both poster files from `results/summary.json`, so the numbers on the poster match the tables below. The people and statements on the poster are set in its cell "People and statements".
-
-Make your team copy from the [A0 Canva master](https://www.canva.com/d/g3_DHmhSQvcUA-y) or the [A0 Figma master](https://www.figma.com/design/UMcYzFg97nLXCoVIBKMOFN?node-id=1-2).
+[Open the A0 poster PDF](poster.pdf) · **Editable team design** https://canva.link/e8hrjwjujj625z8. 
 
 ## Table of contents
 
