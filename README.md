@@ -6,11 +6,9 @@
 
 **Course submission.** Submitted to STATS 201 Introduction to Machine Learning for Social Science, instructed by Prof. Luyao (Sunshine) Zhang, Duke Kunshan University.
 
-**Project acknowledgement.** This project began in STATS 201, Machine Learning for Social Science, at Duke Kunshan University. We thank Prof. Luyao Zhang, our course instructor and research mentor, for [guidance]. We thank Shilin Ou for [seminar insight] and [classmate name(s)] for [oral feedback, handwritten notes, a reference answer or other validation check] that helped us [revision].
+**Project acknowledgement.** This project began in STATS 201, Machine Learning for Social Science, at Duke Kunshan University. We thank Prof. Luyao Zhang, our course instructor and research mentor, for her kind insights on different research methods, as well as her introduction to related literature on machine learning in law. We thank Shilin Ou for his kind encouragement on undergraduate research opportunities.
 
-**Team contribution statement.** Yuwen Zhou (solo author): conceptualization, data curation, methodology, software, formal analysis, visualization, and writing of the original draft and its revisions. [Name the person who verified Figure 1 against `results/summary.json`, and confirm who approved this version.]
-
-[Keep only the credits that apply and say what each one changed. Ask permission before naming a classmate here or on the poster. The wording should match the author note on page 1 of the paper.] [CRediT contributor roles](https://credit.niso.org/contributor-roles/)
+**Team contribution statement.** Yuwen Zhou (solo author): conceptualization, data curation, methodology, software, formal analysis, visualization, and writing of the original draft and its revisions. 
 
 <br clear="all">
 
