@@ -1,0 +1,4 @@
+,exercise_contest_train,exercise_contest_valid,exercise_contest_test
+exercise_contest_train,,0.0030632430680066426,0.005220083759518879
+exercise_contest_valid,0.02709503745318352,,0.008485486891385768
+exercise_contest_test,0.02454655757085524,0.004511091061817503,
