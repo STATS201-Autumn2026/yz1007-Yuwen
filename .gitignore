@@ -1,0 +1,9 @@
+# Raw CAIL2018 files and metadata caches (downloaded by the notebooks, about 1.2 GB)
+data/
+# Fonts downloaded at run time (SIL Open Font License; fetched from fontsource)
+assets/fonts/
+results/progress.log
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

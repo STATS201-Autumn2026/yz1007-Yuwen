@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Predicted sentences as counterfactuals: testing a machine-learning benchmark for selective enforcement in Chinese criminal courts"
+type: software
+authors:
+  - family-names: Zhou
+    given-names: Yuwen
+    affiliation: Duke Kunshan University
+license: MIT
+repository-code: "https://github.com/YuwenDKU/ml-counterfactual-selective-enforcement"
+date-released: 2026-12-07
+keywords:
+  - selective enforcement
+  - industrial policy
+  - counterfactual prediction
+  - Chinese courts
+  - CAIL2018
+references:
+  - type: article
+    authors:
+      - family-names: Xiao
+        given-names: Chaojun
+      - family-names: Zhong
+        given-names: Haoxi
+      - family-names: Guo
+        given-names: Zhipeng
+      - family-names: Tu
+        given-names: Cunchao
+      - family-names: Liu
+        given-names: Zhiyuan
+      - family-names: Sun
+        given-names: Maosong
+      - family-names: Feng
+        given-names: Yansong
+      - family-names: Han
+        given-names: Xianpei
+      - family-names: Hu
+        given-names: Zhen
+      - family-names: Wang
+        given-names: Heng
+      - family-names: Xu
+        given-names: Jianfeng
+    title: "CAIL2018: A large-scale legal dataset for judgment prediction"
+    year: 2018
+    url: "https://arxiv.org/abs/1807.02478"

@@ -1,0 +1,172 @@
+# Predicted sentences as counterfactuals: testing a machine-learning benchmark for selective enforcement in Chinese criminal courts
+
+## Acknowledgements and author contributions
+
+<img align="right" width="172" src="assets/dku-signature-white.png" alt="Duke Kunshan University, 昆山杜克大学">
+
+**Course submission.** Submitted to STATS 201 Introduction to Machine Learning for Social Science, instructed by Prof. Luyao (Sunshine) Zhang, Duke Kunshan University.
+
+**Project acknowledgement.** This project began in STATS 201, Machine Learning for Social Science, at Duke Kunshan University. We thank Prof. Luyao Zhang, our course instructor and research mentor, for [guidance]. We thank Shilin Ou for [seminar insight] and [classmate name(s)] for [oral feedback, handwritten notes, a reference answer or other validation check] that helped us [revision].
+
+**Team contribution statement.** Zhou Yuwen (solo author): conceptualization, data curation, methodology, software, formal analysis, visualization, and writing of the original draft and its revisions. [Name the person who verified Figure 1 against `results/summary.json`, and confirm who approved this version.]
+
+[Keep only the credits that apply and say what each one changed. Ask permission before naming a classmate here or on the poster. The wording should match the author note on page 1 of the paper.] [CRediT contributor roles](https://credit.niso.org/contributor-roles/)
+
+<br clear="all">
+
+## Poster
+
+[![A0 poster. A text model of the case facts is a better sentencing benchmark than the charge-cell mean, but it hides a planted bias unless it is cross-fitted by locality.](poster.png)](poster.pdf)
+
+[Open the A0 poster PDF](poster.pdf) · **Editable team design** [paste the Canva or Figma design URL]. Notebook 04 generates both poster files from `results/summary.json`, so the numbers on the poster match the tables below. The people and statements on the poster are set in its cell "People and statements".
+
+Make your team copy from the [A0 Canva master](https://www.canva.com/d/g3_DHmhSQvcUA-y) or the [A0 Figma master](https://www.figma.com/design/UMcYzFg97nLXCoVIBKMOFN?node-id=1-2).
+
+## Table of contents
+
+[Question and contribution](#question-and-contribution) · [Data and paper](#data-and-paper) · [Method map](#method-map) · [Frontier comparison](#frontier-comparison) · [Findings and reproduction](#findings-and-reproduction) · [Roadmap and SDG](#roadmap-and-sdg) · [Review and revisions](#review-and-revisions) · [Learning and handoff](#learning-and-handoff) · [Statements and references](#statements-and-references)
+
+## Question and contribution
+
+Industrial policy does not always work through subsidies and tariffs. A state can also favour firms and places by how hard it enforces the law against them. A lighter sentence for a favoured defendant shows up in no budget line, and it is hard to see without asking what the same case would have received elsewhere. Any claim of selective enforcement therefore rests on a counterfactual. This project asks whether a machine-learning prediction built from the case facts can supply one. It also asks what that prediction has to pass before the gap between the actual and the predicted sentence, the *enforcement wedge*, counts as evidence of selectivity.
+
+The population is published Chinese criminal judgments with a fixed-term prison sentence, as collected in CAIL2018. The intended users are researchers and court monitors who compare outcomes across defendants, courts or places. The closest published work uses predictions as benchmarks for judges. Kleinberg et al. (2018) compare bail decisions with predicted risk. Arnold, Dobbie and Hull (2022) measure discrimination as the racial disparity in release among defendants with the same potential for pretrial misconduct. Liebman et al. (2020) set out what Chinese court decisions can and cannot support as data, and Wang (2015) shows that the Chinese party-state strengthened its courts selectively, chiefly where it depended on foreign investors. This project does not estimate selectivity. It offers a validation protocol for the benchmark itself: five tests that a counterfactual must pass first, built for all 2.17 million judgments and so far run on the 30,973 CAIL2018-Small test cases. The protocol exposes one failure that a fit statistic hides. A flexible model trained on biased courts learns the bias and stops reporting it, and cross-fitting by locality repairs this.
+
+**What is observed and what is proposed.** The CAIL2018-Small results below are observed, from commit `a1f662d`. The CAIL2018-Large results are pending. They come from running `notebooks/00_colab_run_all.ipynb` in Colab. The selectivity test itself, comparing wedges for state-linked and private defendants, is proposed and unrun, because CAIL2018 carries no firm identities.
+
+**Project paper.** [Full URL to the report or public manuscript and version.] **Project repository.** <https://github.com/YuwenDKU/ml-counterfactual-selective-enforcement>, commit `a1f662d`. [If the repository moves to the course organization, replace this with that URL and a release tag.]
+
+## Data and paper
+
+| Major dataset | Hugging Face dataset and revision | Associated dataset paper | Scope and reuse |
+|---|---|---|---|
+| CAIL2018 (Chinese AI and Law Challenge), all six splits, 2,168,025 records | [china-ai-law-challenge/cail2018](https://huggingface.co/datasets/china-ai-law-challenge/cail2018), parquet revision `ff3af93149c04e4c768f337783afea0ed31cca3e`. Notebook 01 checks every file against its SHA-256. | Xiao, C., Zhong, H., Guo, Z., Tu, C., Liu, Z., Sun, M., Feng, Y., Han, X., Hu, Z., Wang, H., & Xu, J. (2018). CAIL2018: A large-scale legal dataset for judgment prediction. arXiv. <https://arxiv.org/abs/1807.02478> | One published criminal judgment per record: fact description, charges, statutes and sentence. There are no court identifiers, decision dates or party identities. The dataset card states no licence. The creators ask users to cite the paper. The notebooks download the data at run time, and no case text is stored in this repository. |
+
+**From a judgment to a measure.** The outcome is log(1 + months) of fixed-term imprisonment. Death and life sentences are set aside. The benchmark sees four inputs:
+- the recorded charge set;
+- the largest yuan amount and drug weight written in the facts;
+- character n-grams of the fact text, with place names masked;
+- outcome-language flags, which record whether the facts quote a sentencing recommendation or words such as 缓刑.
+
+Locality is read from the procuratorate that opens the narrative, for example 公诉机关某某市某某区人民检察院. It is canonicalised to a county-level key and found for 54% of held-out cases. Later place mentions are not used, because they usually name the crime scene.
+
+**How validity was checked.** Notebook 01 audits the data before any model sees it:
+- **Duplicates.** Exact duplicates are dropped within each split. Any validation or test case identical to a training case is also dropped, so no test case has a twin in training.
+- **Selection into locality.** Cases with an identified locality carry slightly longer sentences than the rest and fewer mitigation cues (21% against 27%).
+- **Masking.** On a sample of 3,000 texts, the case's own locality survives masking in 0.2% of them, but a town, village or street name remains in 50%. That residue is why notebook 03 tests for absorption.
+
+## Method map
+
+[![Appendix A. Project method map from the social-science question through data, empirical purpose, method and evaluation, with the revisions that fed back into measurement.](assets/Appendix_A_Method_Map.png)](assets/Appendix_A_Method_Map.png)
+
+[Open the GitHub map](assets/Appendix_A_Method_Map.png) · [Download the editable draw.io file](assets/Appendix_A_Method_Map.drawio) · **Shared diagram** [paste the class-accessible view URL for the draw.io diagram].
+
+Appendix A traces the question through measurement, empirical purpose, method, and evaluation and revision. It is generated by `notebooks/05_method_map.ipynb`, so the PNG and the editable file stay identical. Its key assumption is stated on the map: given the recorded facts and charges, unrecorded differences between cases are unrelated to favoured status. Layout adapted from the STATS 201 Appendix A starter. Author: Zhou Yuwen.
+
+## Frontier comparison
+
+The conventional baseline is the "same offence, same sentence" comparison. It uses the mean sentence for the recorded charge set (B1) and, as a stronger version, a ridge model of charge × amount and drug weight (B2). The frontier method (M2) is a hashed character n-gram model of the fact text fitted to the B2 residual, with place names masked and cross-fitting by locality in the sense of Chernozhukov et al. (2018). The test cases, target, split and compute budget stay fixed: 30,973 held-out CAIL2018-Small judgments, log months, the official exercise split, and two CPU cores, as on free Colab. The Small models took about 8 minutes in a test environment set up to match Colab.
+
+| Metric and unit | Preferred direction | Baseline | Frontier method | Evidence and limit |
+|---|---|---|---|---|
+| Held-out R², log(1 + months) | Higher | B1 0.37 · B2 0.43 | M2 0.53 (95% CI 0.52–0.54) | Observed, Small. Large pending a Colab run. |
+| Within-charge R² | Higher | B1 0 by construction · B2 0.10 | M2 0.26 | Observed. Measures the variation a "same offence" comparison leaves unexplained. |
+| Mean absolute error, months | Lower | B1 13.0 · B2 12.8 | M2 12.4 | Observed. The gain is smaller in months than on the log scale on which the models are fitted. |
+| Case-mix placebo, wedge gap in log points between high- and low-mitigation localities | Closer to 0 | B1 −0.125 (se 0.045) | M2 −0.102 (se 0.031) | Observed, 55 localities with ≥30 test cases. The gap narrows but does not close. |
+| Power to detect a −0.10 bias planted in random localities, 500 draws | Higher | B1 0.59 · B2 0.68 | M2 0.85 | Observed. When the planted localities are instead chosen by mitigation share, every benchmark overstates the bias (B1 −0.164, M2 −0.152 against −0.10), so a sharper benchmark does not cure case-mix selection. |
+| Share of a planted −0.20 bias hidden by the benchmark | Lower | B2 −1% | M2 masked 15% · place names kept 44% · cross-fitted 0% | Observed. The bias is planted in training and test outcomes for a hashed half of localities. |
+| Fine-tuned legal transformer, e.g. Lawformer, same metrics | Higher R², lower absorption | — | — | Proposed and unrun. Needs a GPU, and a larger model would likely absorb more unless cross-fitted. |
+
+**Decision rule.** Adopt M2 as the counterfactual only if three conditions hold. It must beat B1 and B2 on fidelity and on the placebo. Once cross-fitted, it must hide less than 5% of a planted bias, as B2 does. Its gains must survive on cases without outcome language. On CAIL2018-Small, M2 meets all three, with R² of 0.53 on cases without outcome language against 0.43 for B2. If the Large run reverses any of them, keep B2 and report the text model as a robustness check.
+
+## Findings and reproduction
+
+**Main finding.** Reading the case facts makes a better counterfactual. Held-out R² rises from 0.37 under the charge-cell mean to 0.53, and the share of within-charge variation explained rises from 0 to 0.26. Flexibility has a cost the fit statistic does not show. When the training courts are themselves biased, the masked text model hides 15% of a planted bias, and the model that keeps place names hides 44%. Cross-fitting by locality brings both to about zero (0% and 0%). Fit is measured on all 30,973 CAIL2018-Small held-out cases. The placebo and planted-bias tests use the held-out cases with an identified locality. The most important limitation is that a remaining placebo gap (−0.102 for M2) cannot by itself separate benchmark error from real local leniency, and CAIL2018 has no court or firm identifiers to go further.
+
+[![Figure 1. (a) Held-out fit, overall and within charge. (b) Case-mix placebo. (c) Recovery of a bias planted in the training data.](assets/figures/fig_main.png)](assets/figures/fig_main.png)
+
+**Figure 1.** Data: CAIL2018 revision `ff3af93`, CAIL2018-Small. Values: [`results/summary.json`](results/summary.json), with full tables in [`results/tests/small/`](results/tests/small). Code: [`notebooks/03_wedge_tests.ipynb`](notebooks/03_wedge_tests.ipynb) runs the tests and [`notebooks/04_figures_and_poster.ipynb`](notebooks/04_figures_and_poster.ipynb) draws the figure. Supporting figures are in [`assets/figures/`](assets/figures).
+
+| To reproduce one result | Project instructions |
+|---|---|
+| Start | Open [`notebooks/00_colab_run_all.ipynb`](notebooks/00_colab_run_all.ipynb) in Colab with the badge below and choose a CPU runtime; no GPU is needed. Dependencies are in [`requirements.txt`](requirements.txt), which sets lower bounds only. Tested on Python 3.12 (numpy 2.0, pandas 2.2, scikit-learn 1.6) and Python 3.14 (numpy 2.5, pandas 3.1, scikit-learn 1.9). The data take about 1.2 GB of disk. The Small run fits in 7 GB of RAM. Peak memory for the Large run has not yet been measured on Colab, whose free tier offers about 12 GB. |
+| Run | In section 1, set `RELEASES = "small"` (an estimated 20 minutes, download included) or `"small,large"` (an estimated 90–120 minutes, not yet timed on Colab), then choose Runtime → Run all. The notebook clones this repository and runs notebooks 01–05 in one runtime, at Hugging Face revision `ff3af93`. Progress lines appear every 30 seconds. Each notebook can also be run alone, provided earlier outputs exist. |
+| Check | For Small, `results/summary.json` should give `"r2"` → `"M2"` ≈ 0.53 and `"absorption"` → `"M2c_cf"` with a first entry ≈ -0.20, which is the planted −0.20 recovered after cross-fitting. Seeds are fixed, but small differences across library versions are expected in the third decimal. Notebook 01 stops if a file fails its SHA-256 check. Executed notebooks and a zip of all results are saved at the end. |
+
+| Notebook | What it does | Open |
+|---|---|---|
+| 00 Run all | Clones the repository, runs 01–05 in order and zips the results | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/notebooks/00_colab_run_all.ipynb) |
+| 01 Data audit | Pinned download, checksums, duplicates, release differences, locality selection, masking audit | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/notebooks/01_data_audit.ipynb) |
+| 02 Counterfactual models | B0–B2 and the text models M1, M2 and M2u, plus contaminated and cross-fitted variants; writes held-out predictions | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/notebooks/02_counterfactual_models.ipynb) |
+| 03 Wedge tests | Fidelity, neutrality, locality dispersion, case-mix placebo, planted bias, absorption, minimum detectable effect | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/notebooks/03_wedge_tests.ipynb) |
+| 04 Figure and poster | Figure 1 and the A0 poster from `results/summary.json` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/notebooks/04_figures_and_poster.ipynb) |
+| 05 Method map | Appendix A as draw.io and PNG | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/notebooks/05_method_map.ipynb) |
+| Teaching unit | Simulated cases: case-mix confounding, absorption, cross-fitting | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/teaching/wedge_teaching_unit.ipynb) |
+
+While the repository is private, Colab asks for permission to read your GitHub account before it opens a notebook, and the clone cell asks for a read-only token. The token is used once and is not saved.
+
+## Roadmap and SDG
+
+**Appendix B.** The limitation that shaped this roadmap is the data's silence on who the defendant is and which court decided. Without firm identities, court identifiers and dates, the project can validate a counterfactual but cannot test selectivity. Each step below says what would change that.
+
+| Area | Next question | Data or design | Evaluation check |
+|---|---|---|---|
+| Data and measurement | Can locality be identified for more than 54% of cases without picking up crime scenes? | Court names from the judgment header in China Judgments Online, linked to a county gazetteer | Agreement with a hand-coded sample of 500 judgments, and selection on observables (notebook 01, section 5) |
+| Explanation | Which facts drive the gain within each charge? | Grouped attributions over n-grams for mitigation, amount and harm | Stability of the top features across folds, with outcome language excluded |
+| Prediction | Does a legal-domain transformer beat M2 without absorbing more? | Fine-tune a Chinese legal language model on the same split, with the same cross-fitting | Same table as above: R², within-charge R², placebo gap and absorption |
+| Causal inference | Are state-linked defendants sentenced more lightly than the facts predict? | Link judgments to firm ownership. Compare cross-fitted wedges before and after court-centralisation reforms in a difference-in-differences design | Pre-trends in wedges, the case-mix placebo, and a planted-bias test at the reform boundary |
+| Optimization | Where would an audit of sentencing disparity be most informative? | Allocate a fixed audit budget across localities by wedge dispersion and the minimum detectable effect | Power at the budget, using the MDE formula in notebook 03, section 8 |
+| Frontier | Does the benchmark transfer across releases? | Train on CAIL2018-Large and test on Small, and the reverse | Change in R² and absorption across releases |
+
+**Feasible frontier test.** Run the Large release with the same five tests. Owner: Zhou Yuwen. Decision rule: keep M2 as the preferred counterfactual if, on Large, cross-fitted absorption stays below 5% and the placebo gap is no larger than under B2. Otherwise revert to B2. Next step: run `notebooks/00_colab_run_all.ipynb` with `RELEASES = "small,large"` and commit `results/large` and `results/tests/large`.
+
+**SDG.** The relevant target is 16.3, which promotes the rule of law and equal access to justice, and secondarily 16.6, on effective, accountable and transparent institutions. The stakeholders are criminal defendants and those who monitor courts. A measurable indicator would be the cross-fitted wedge gap between defendant groups, reported with its minimum detectable effect. The trade-off is between transparency and defendant privacy: better locality and identity linkage makes the test sharper and the defendants easier to identify. This project contributes a potential tool. It has not measured any change in judicial behaviour.
+
+## Review and revisions
+
+**Appendix C.** The question has passed through three designs. It began as a near-boundary study of whether Baidu hot-search exposure changes criminal sentencing. That design stalled at validation, because a ranking position is not a cardinal score and cases that never trended cannot be placed just below the cutoff. The midterm proposal in the course repository turned to prediction. It used a 900-case CAIL2018 pilot that predicted recorded charges from case facts and compared accuracy with calibration. This project keeps the facts-to-outcome pipeline but changes two things. The target becomes the sentence, and the purpose becomes inference: the prediction serves as the counterfactual for a selective-enforcement test on all 2.17 million records. Each revision below was prompted by a check that failed.
+
+| Decision | Reason | Change and location | Verification |
+|---|---|---|---|
+| Read locality only from the procuratorate that opens the narrative | An unanchored match picked up crime scenes and anonymised names such as 某某县 | `PROC_RE` and `locality_units` in [`src/cfwedge.py`](src/cfwedge.py) | Notebook 01, section 5: localities found for about 54% of cases, with the selection reported |
+| Keep units whole, so 广州市 is not split into 广州 and 市 | Unit suffixes were split, which broke locality keys | `UNIT_RE` lookaheads in `src/cfwedge.py` | Locality counts per release in notebook 01 |
+| Never mask ordinary words that resemble place stems | 共和 inside 中华人民共和国 and words such as 资源 were being masked | `STEM_BLACKLIST` in `src/cfwedge.py` | Masking audit in notebook 01, `results/audit/masking_audit.csv` |
+| Add cross-fitting by locality | Masked text still absorbed part of a planted bias | `M2c_f0` and `M2c_f1` in notebook 02 | Figure 1(c) and `results/tests/small/absorption.csv` |
+| Report fit without outcome language | The top n-grams included 免予 and 单处, which partly reveal the sentence | Outcome-language flags in notebook 02, and fit without outcome language in notebook 03 | `r2_no_outcome_language` in `results/summary.json` |
+| Add within-charge R² | Overall R² flatters any model that learns the charge; B1 explains no within-charge variation | Notebook 03, section 2 | `results/tests/small/fidelity.csv` |
+
+Retained after review: the log-months outcome, kept for comparability with sentencing studies, and the hashed linear text model, which fits the free-Colab budget and can be inspected through its n-gram weights.
+
+**Peer review.** [Review given: whose project, the main point and where it was raised.] [Review received: the most important comment, the change it led to, and where that change can be verified.]
+
+## Learning and handoff
+
+**Appendix D.** [Individual reflection on intellectual and professional growth, written by the author under the course’s Human-Only rule. Explain how a pedagogy practice or learning-pathway milestone changed an independent research decision.]
+
+Poster URLs:
+1. A0 poster PDF: <https://github.com/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/poster.pdf>
+2. Editable team design: [paste the Canva or Figma design URL]
+
+**Handoff.** The reusable artifact is the teaching unit [`teaching/wedge_teaching_unit.ipynb`](teaching/wedge_teaching_unit.ipynb), documented in [`teaching/README.md`](teaching/README.md). Its intended learner is a social-science student or researcher about to use a predicted outcome as a benchmark for unequal treatment. In the activity, learners predict the sign of the placebo gap under each benchmark, and then whether a flexible model will recover a planted bias. Three assertions check the answers: the charge-only benchmark shows a gap below −0.04, the facts benchmark's gap is within ±0.02, and the cross-fitted model recovers −0.20 within ±0.05. Its next use is as a lab exercise before students run notebook 03 on real cases.
+
+## Statements and references
+
+**Course-project disclaimer.** The authors are responsible for the analysis and interpretations in this student project. The findings concern the properties of sentencing benchmarks. They are not findings about any court, judge, place or person, and they do not show that selective enforcement exists or is absent.
+
+**Responsible AI.** Perplexity Computer, an AI system, assisted with code, analysis, figures and drafting. Its material outputs are the notebooks, `src/`, the figures, the poster layout and drafts of this README. [State who checked the AI-assisted code and numbers and how, for example by rerunning notebook 00 and comparing `results/summary.json`.]
+
+**Open science.** Code, results and figures are versioned in this repository under the MIT License. The CAIL2018 data stay under their creators' terms. They are downloaded at a pinned revision with checksum checks and are not redistributed. Result files hold case identifiers, charges, county-level locality keys and numbers, but no case text. Any figure can be reproduced by running notebook 00, or notebooks 01–05 in order. Executed notebooks show the outputs of the Small run. Cite the repository with [`CITATION.cff`](CITATION.cff).
+
+**Individual honor pledge.** I have neither given nor received any unacknowledged aid on this project. [Name and date]
+
+**References and visual permissions.**
+
+- Arnold, D., Dobbie, W., & Hull, P. (2022). Measuring racial discrimination in bail decisions. *American Economic Review, 112*(9), 2992–3038. <https://doi.org/10.1257/aer.20201653>
+- Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal, 21*(1), C1–C68. <https://doi.org/10.1111/ectj.12097>
+- Kleinberg, J., Lakkaraju, H., Leskovec, J., Ludwig, J., & Mullainathan, S. (2018). Human decisions and machine predictions. *The Quarterly Journal of Economics, 133*(1), 237–293. <https://doi.org/10.1093/qje/qjx032>
+- Liebman, B. L., Roberts, M. E., Stern, R. E., & Wang, A. Z. (2020). Mass digitization of Chinese court decisions: How to use text as data in the field of Chinese law. *Journal of Law and Courts, 8*(2), 177–201. <https://doi.org/10.1086/709916>
+- Wang, Y. (2015). *Tying the autocrat's hands: The rise of the rule of law in China*. Cambridge University Press. <https://doi.org/10.1017/CBO9781107785342>
+- Xiao, C., Zhong, H., Guo, Z., Tu, C., Liu, Z., Sun, M., Feng, Y., Han, X., Hu, Z., Wang, H., & Xu, J. (2018). *CAIL2018: A large-scale legal dataset for judgment prediction* (arXiv:1807.02478). arXiv. <https://arxiv.org/abs/1807.02478>
+- Visuals: all figures, the poster and Appendix A were produced by the notebooks in this repository. The poster follows the STATS 201 A0 master in [sunshineluyao/ml4ss](https://github.com/sunshineluyao/ml4ss). Nunito by Vernon Adams and contributors, SIL Open Font License 1.1, fetched from Fontsource at run time.
+
+**University mark.** Duke Kunshan University supplies the bilingual mark. It identifies the course affiliation. DKU retains the rights to its logo. [DKU Communications and Brand Identity Guide](https://www.dukekunshan.edu.cn/media/) · [Original logo artwork](https://www.dukekunshan.edu.cn/images/uploads/2021/08/large_dku-Logo-e1649298929570.png)
