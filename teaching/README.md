@@ -2,6 +2,8 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/yz1007-Yuwen/blob/main/teaching/wedge_teaching_unit.ipynb)
 
+I made this just to better articulate how my counterfactual is built and what its role is in my research. It is not required, and not a necessary component to understand my research design.
+
 **Intended learner.** Social-science students and researchers who know linear regression and are about to use a machine-learning prediction as a benchmark for unequal treatment. The STATS 201 level is about right. No legal background is needed.
 
 **Time and setup.** 30–40 minutes. The notebook uses simulated cases only, so it needs no download and runs in seconds on Colab or a laptop (numpy, pandas, scikit-learn).
