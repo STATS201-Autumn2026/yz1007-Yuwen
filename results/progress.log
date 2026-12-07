@@ -1,0 +1,49 @@
+23:24:17 metadata pass: 1s
+23:24:17 [small] start
+23:28:10 [small] idf from 149,520 training texts
+23:28:32 [small] epoch 1: batch 0/8
+23:29:03 [small] epoch 1: batch 1/8
+23:29:31 [small] epoch 1: batch 2/8
+23:30:00 [small] epoch 1: batch 3/8
+23:30:30 [small] epoch 1: batch 4/8
+23:30:59 [small] epoch 1: batch 5/8
+23:31:30 [small] epoch 1: batch 6/8
+23:32:00 [small] epoch 1: batch 7/8
+23:32:23 [small] epoch 1: validation R² M1=0.4497, M2=0.5291, M2u=0.5341, B2=0.4273 (232s)
+23:32:23 [small] epoch 2: batch 0/8
+23:32:52 [small] epoch 2: batch 1/8
+23:33:21 [small] epoch 2: batch 2/8
+23:33:52 [small] epoch 2: batch 3/8
+23:34:22 [small] epoch 2: batch 4/8
+23:34:51 [small] epoch 2: batch 5/8
+23:35:20 [small] epoch 2: batch 6/8
+23:35:50 [small] epoch 2: batch 7/8
+23:36:12 [small] epoch 2: validation R² M1=0.4556, M2=0.5274, M2u=0.5334, B2=0.4273 (229s)
+23:37:32 [small] done in 13.2 min -> results/small
+23:37:32 [large] start
+23:42:49 [large] idf from 200,725 training texts
+23:43:40 [large] epoch 1: batch 0/86
+23:46:43 [large] epoch 1: batch 8/86
+23:49:46 [large] epoch 1: batch 16/86
+23:52:53 [large] epoch 1: batch 24/86
+23:55:58 [large] epoch 1: batch 32/86
+23:59:02 [large] epoch 1: batch 40/86
+00:02:01 [large] epoch 1: batch 48/86
+00:05:03 [large] epoch 1: batch 56/86
+00:08:06 [large] epoch 1: batch 64/86
+00:11:09 [large] epoch 1: batch 72/86
+00:14:12 [large] epoch 1: batch 80/86
+00:16:18 [large] epoch 1: validation R² M1=0.6620, M2=0.6935, M2u=0.6979, B2=0.5628 (1958s)
+00:16:18 [large] epoch 2: batch 0/86
+00:19:22 [large] epoch 2: batch 8/86
+00:22:25 [large] epoch 2: batch 16/86
+00:25:26 [large] epoch 2: batch 24/86
+00:28:28 [large] epoch 2: batch 32/86
+00:31:30 [large] epoch 2: batch 40/86
+00:34:33 [large] epoch 2: batch 48/86
+00:37:35 [large] epoch 2: batch 56/86
+00:40:35 [large] epoch 2: batch 64/86
+00:43:37 [large] epoch 2: batch 72/86
+00:46:40 [large] epoch 2: batch 80/86
+00:48:50 [large] epoch 2: validation R² M1=0.6645, M2=0.6951, M2u=0.6995, B2=0.5628 (1952s)
+00:54:33 [large] done in 77.0 min -> results/large
