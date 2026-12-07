@@ -20,8 +20,8 @@ Roles follow the [CRediT taxonomy](https://credit.niso.org/contributor-roles/).
 
 ## Honor pledge
 
-**Final project, each author individually.** “I have neither given nor received any unacknowledged aid on this project.” [Name and date]
+**Final project, each author individually.** “I have neither given nor received any unacknowledged aid on this project.” 
 
-**Individual reflection.** “I have neither given nor received any unacknowledged aid on this reflection.” [Name and date]
+**Individual reflection.** “I have neither given nor received any unacknowledged aid on this reflection.”
 
 The individual reflection in Appendix D follows the course’s Human-Only rule. AI assistance with code, analysis, figures and drafting is described in the responsible-AI statement in the README.
