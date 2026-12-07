@@ -6,7 +6,7 @@
 
 **Course submission.** Submitted to STATS 201 Introduction to Machine Learning for Social Science, instructed by Prof. Luyao (Sunshine) Zhang, Duke Kunshan University.
 
-**Project acknowledgement.** This project began in STATS 201, Machine Learning for Social Science, at Duke Kunshan University. We thank Prof. Luyao Zhang, our course instructor and research mentor, for her kind insights on different research methods, as well as her introduction to related literature on machine learning in law. We thank Shilin Ou for his kind encouragement on undergraduate research opportunities.
+**Project acknowledgement.** This project began in STATS 201, Machine Learning for Social Science, at Duke Kunshan University. We thank Prof. Luyao Zhang, our course instructor and research mentor, for her kind insights on different research methods, as well as her introduction to related literature on machine learning in law. We thank Shilin Ou for his kind encouragement on undergraduate research opportunities, and introduction to a wide range of interesting topics.
 
 **Team contribution statement.** Yuwen Zhou (solo author): conceptualization, data curation, methodology, software, formal analysis, visualization, and writing of the original draft and its revisions. 
 
@@ -159,7 +159,7 @@ Poster URLs:
 
 **Open science.** Code, results and figures are versioned in this repository under the MIT License. The CAIL2018 data stay under their creators' terms. They are downloaded at a pinned revision with checksum checks and are not redistributed. Result files hold case identifiers, charges, county-level locality keys and numbers, but no case text. Any figure can be reproduced by running notebook 00, or notebooks 01–05 in order. Notebooks 01–03 show the outputs of a Small run, and notebooks 04 and 06 show the Large results. The Large tables come from the Colab run of both releases, in `results/large` and `results/tests/large`, with timings in `results/progress.log`. Cite the repository with [`CITATION.cff`](CITATION.cff).
 
-**Individual honor pledge.** I have neither given nor received any unacknowledged aid on this project. [Name and date]
+**Individual honor pledge.** I have neither given nor received any unacknowledged aid on this project.
 
 **References and visual permissions.**
 
