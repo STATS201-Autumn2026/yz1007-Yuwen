@@ -1,0 +1,5 @@
+release,role,split,rows,within_split_duplicates,duplicates_of_earlier_splits,death_or_life,analysed
+large,train,first_stage_train,1710856,56689,0,7313,1613742
+large,valid,first_stage_train (2% hash slice),33112,0,0,0,33112
+large,test,first_stage_test,217016,1549,12155,1058,202254
+large,test,final_test,35922,206,5,227,35484

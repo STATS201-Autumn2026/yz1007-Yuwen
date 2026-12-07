@@ -1,0 +1,95 @@
+{
+  "release": "large",
+  "label": "CAIL2018-Large (first stage) with the final test",
+  "config": {
+    "seed": 2026,
+    "delta": -0.2,
+    "n_features": 1048576,
+    "idf_sample": 200000,
+    "batch_row_groups": 20,
+    "sgd": {
+      "loss": "squared_error",
+      "penalty": "l2",
+      "alpha": 1e-06,
+      "learning_rate": "constant",
+      "eta0": 0.5,
+      "average": true
+    },
+    "epochs": {
+      "small": 2,
+      "large": 2
+    },
+    "b2_alpha": 1.0,
+    "designs": {
+      "small": {
+        "label": "CAIL2018-Small (exercise contest)",
+        "train": [
+          "exercise_contest_train"
+        ],
+        "valid": [
+          "exercise_contest_valid"
+        ],
+        "test": [
+          "exercise_contest_test"
+        ]
+      },
+      "large": {
+        "label": "CAIL2018-Large (first stage) with the final test",
+        "train": [
+          "first_stage_train"
+        ],
+        "valid": null,
+        "test": [
+          "first_stage_test",
+          "final_test"
+        ]
+      }
+    }
+  },
+  "timings": {
+    "structured": 85.85275936126709,
+    "idf": 317.4282441139221,
+    "training": 4277.661920785904,
+    "prediction": 4589.844512462616,
+    "total": 4620.746685028076
+  },
+  "gazetteer_tokens": 6867,
+  "n_charges_vocab": 202,
+  "idf_docs": 200725,
+  "validation_r2": [
+    {
+      "epoch": 1,
+      "M1": 0.6619935402546804,
+      "M2": 0.6934519674616584,
+      "M2u": 0.6979203842687475,
+      "B2": 0.5627933340173195,
+      "seconds": 1958
+    },
+    {
+      "epoch": 2,
+      "M1": 0.6645262591430177,
+      "M2": 0.6950530331230571,
+      "M2u": 0.6995041023020421,
+      "B2": 0.5627933340173195,
+      "seconds": 1952
+    }
+  ],
+  "counts": {
+    "train": 1613742,
+    "valid": 33112,
+    "test": 237738,
+    "test_by_split": {
+      "first_stage_test": 202254,
+      "final_test": 35484
+    },
+    "localities_train": 3675,
+    "locality_coverage_test": 0.5274840370491886
+  },
+  "versions": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "hf_revision": "ff3af93149c04e4c768f337783afea0ed31cca3e"
+  }
+}
