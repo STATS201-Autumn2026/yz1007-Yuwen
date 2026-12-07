@@ -14,7 +14,7 @@ This project began in STATS 201, Machine Learning for Social Science, at Duke Ku
 
 ## Author contributions
 
-Zhou Yuwen: conceptualization, data curation, methodology, software, formal analysis, visualization, writing (original draft, review and editing). [Name the person who verified Figure 1 against `results/summary.json`, and who approved this version.]
+Yuwen Zhou: conceptualization, data curation, methodology, software, formal analysis, visualization, writing (original draft, review and editing). [Name the person who verified Figure 1 against `results/summary.json`, and who approved this version.]
 
 Roles follow the [CRediT taxonomy](https://credit.niso.org/contributor-roles/).
 
