@@ -155,7 +155,7 @@ Poster URLs:
 
 **Course-project disclaimer.** The authors are responsible for the analysis and interpretations in this student project. The findings concern the properties of sentencing benchmarks. They are not findings about any court, judge, place or person, and they do not show that selective enforcement exists or is absent.
 
-**Responsible AI.** Perplexity Computer, an AI system, assisted with code, analysis, figures and drafting. Its material outputs are the notebooks, `src/`, the figures, the poster layout and drafts of this README. [State who checked the AI-assisted code and numbers and how, for example by rerunning notebook 00 and comparing `results/summary.json`.]
+**Responsible AI.** Perplexity Computer (on Nov. 15 & Dec. 7, 2026), an AI system, assisted with polishing my visualization and polish the aesthetic design and cleaning of this github page.
 
 **Open science.** Code, results and figures are versioned in this repository under the MIT License. The CAIL2018 data stay under their creators' terms. They are downloaded at a pinned revision with checksum checks and are not redistributed. Result files hold case identifiers, charges, county-level locality keys and numbers, but no case text. Any figure can be reproduced by running notebook 00, or notebooks 01–05 in order. Notebooks 01–03 show the outputs of a Small run, and notebooks 04 and 06 show the Large results. The Large tables come from the Colab run of both releases, in `results/large` and `results/tests/large`, with timings in `results/progress.log`. Cite the repository with [`CITATION.cff`](CITATION.cff).
 
