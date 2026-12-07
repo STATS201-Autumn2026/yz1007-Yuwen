@@ -1,6 +1,6 @@
 # Teaching unit: when does a predicted sentence make a fair counterfactual?
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/ml-counterfactual-selective-enforcement/blob/main/teaching/wedge_teaching_unit.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YuwenDKU/yz1007-Yuwen/blob/main/teaching/wedge_teaching_unit.ipynb)
 
 **Intended learner.** Social-science students and researchers who know linear regression and are about to use a machine-learning prediction as a benchmark for unequal treatment. The STATS 201 level is about right. No legal background is needed.
 
