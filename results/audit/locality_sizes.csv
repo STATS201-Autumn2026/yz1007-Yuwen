@@ -1,0 +1,7 @@
+split,localities,median_cases,localities_30plus,cases_in_30plus,share_of_identified_in_30plus
+exercise_contest_train,3249,14.0,852,59020,0.7057951256846284
+exercise_contest_valid,2230,3.0,13,536,0.05868184804028903
+exercise_contest_test,2604,4.0,62,2797,0.16041523285157147
+first_stage_train,3756,91.0,2516,893200,0.98738682968351
+first_stage_test,3224,17.0,1109,94373,0.8162836359232958
+final_test,1690,5.0,147,7314,0.40337524818001325

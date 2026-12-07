@@ -1,0 +1,10 @@
+split,file,megabytes,rows,row_groups,sha256,verified
+exercise_contest_train,default/exercise_contest_train/0000.parquet,107.2,154592,155,b1b9803f777e484b…,True
+exercise_contest_valid,default/exercise_contest_valid/0000.parquet,10.3,17131,18,f0f1c3136c58dc1d…,True
+exercise_contest_test,default/exercise_contest_test/0000.parquet,20.1,32508,33,e077299eeda80a12…,True
+first_stage_train,default/first_stage_train/0000.parquet,214.2,427714,428,c16398cf930e462e…,True
+first_stage_train,default/first_stage_train/0001.parquet,200.7,427714,428,ca0f9f1aadc756e1…,True
+first_stage_train,default/first_stage_train/0002.parquet,184.2,427714,428,5324ce52cab740e0…,True
+first_stage_train,default/first_stage_train/0003.parquet,242.7,427714,428,d52d7b3f96df5d74…,True
+first_stage_test,default/first_stage_test/0000.parquet,115.0,217016,218,ec710ad1a45d5b2f…,True
+final_test,default/final_test/0000.parquet,19.4,35922,36,9874ea0df4835b43…,True

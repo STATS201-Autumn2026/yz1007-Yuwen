@@ -1,0 +1,7 @@
+,0
+texts,3000.0
+gazetteer_tokens,7028.0
+mean_replacements_per_text,4.365
+texts_with_any_replacement,1.0
+own_locality_survives_share,0.0016666666666666668
+town_village_street_mention_share,0.4726666666666667
