@@ -30,7 +30,7 @@ The population is published Chinese criminal judgments with a fixed-term prison 
 
 **What is observed and what is proposed.** The whole analysis comes from running `notebooks/00_colab_run_all.ipynb` in Colab on CAIL2018-Large and CAIL2018-Small. The selectivity test itself, comparing wedges for state-linked and private defendants, is proposed and unrun, because CAIL2018 carries no firm identities. This is a pilot feasibility test for my further research.
 
-**Project paper.** [Full URL to the report or public manuscript and version.] **Project repository.** <https://github.com/STATS201-Autumn2026/yz1007-Yuwen>, mirrored at <https://github.com/YuwenDKU/yz1007-Yuwen>. [Release tag of the submitted version.]
+**Project paper.** [https://github.com/STATS201-Autumn2026/yz1007-Yuwen/blob/main/paper/Final%20Report.pdf] **Project repository.** <https://github.com/STATS201-Autumn2026/yz1007-Yuwen>, mirrored at <https://github.com/YuwenDKU/yz1007-Yuwen>. [Release tag of the submitted version.]
 
 ## Data and paper
 
