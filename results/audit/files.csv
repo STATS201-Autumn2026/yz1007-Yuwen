@@ -1,4 +1,0 @@
-split,file,megabytes,rows,row_groups,sha256,verified
-exercise_contest_train,default/exercise_contest_train/0000.parquet,107.2,154592,155,b1b9803f777e484b…,True
-exercise_contest_valid,default/exercise_contest_valid/0000.parquet,10.3,17131,18,f0f1c3136c58dc1d…,True
-exercise_contest_test,default/exercise_contest_test/0000.parquet,20.1,32508,33,e077299eeda80a12…,True
