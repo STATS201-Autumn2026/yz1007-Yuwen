@@ -139,7 +139,7 @@ The repository is public, so the badges open without a GitHub sign-in. If it is 
 
 Retained after review: the log-months outcome, kept for comparability with sentencing studies, and the hashed linear text model, which fits the free-Colab budget and can be inspected through its n-gram weights.
 
-**Peer review.** [Review given: whose project, the main point and where it was raised.] [Review received: the most important comment, the change it led to, and where that change can be verified.]
+**Peer review.** Given that law is a comparably less popular field of interest at DKU, I did not receive, to be frank, too much suggestions (or any, really) from my peers in class. But their questions for clarifications may, indeed, remind me which parts are less clear to audience. I made substantial changes to my project.
 
 ## Learning and handoff
 
